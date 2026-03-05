@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Your Tour</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f5f5;
+text-align:center;
+padding:40px;
+}
+
+.booking-box{
+background:white;
+padding:30px;
+width:400px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:orange;
+border:none;
+padding:12px;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="booking-box">
+
+<h2 id="placeName">Tour Booking</h2>
+
+<form action="success.html">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<select id="days" onchange="calculatePrice()">
+
+<option value="">Select Package Days</option>
+<option value="1">1 Day</option>
+<option value="2">2 Days</option>
+<option value="3">3 Days</option>
+<option value="4">4 Days</option>
+<option value="5">5 Days</option>
+<option value="6">6 Days</option>
+<option value="7">7 Days</option>
+
+</select>
+
+<h3>Total Price: ₹<span id="price">0</span></h3>
+
+<button type="submit">Confirm Booking</button>
+
+</form>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const place = params.get("place");
+
+document.getElementById("placeName").innerText =
+"Book Tour for " + place.toUpperCase();
+
+function calculatePrice(){
+
+let days = document.getElementById("days").value;
+
+let pricePerDay = 10000;
+
+let total = days * pricePerDay;
+
+document.getElementById("price").innerText = total;
+
+}
+
+</script>
+
+</body>
+</html>
